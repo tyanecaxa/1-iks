@@ -120,13 +120,13 @@ int main(int argc, char *argv[]) {
 
     // Проверка аргументов
     if (argc != 3) {
-        printf("Usage: %s N M\n", argv[0]);
+        printf("%s N M\n", argv[0]);
         return 1;
     }
     int N = atoi(argv[1]);
     int M = atoi(argv[2]);
     if (N <= 0 || M <= 0) {
-        printf("Invalid field size\n");
+        printf("error\n");
         return 1;
     }
 
