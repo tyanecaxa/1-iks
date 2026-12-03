@@ -1,6 +1,5 @@
 import algorithms as alg
 
-
 if __name__ == "__main__":
     assert alg.reverse_number(1234) == 4321
     assert alg.reverse_number(1200) == 21

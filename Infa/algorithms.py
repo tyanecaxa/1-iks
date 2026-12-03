@@ -1,4 +1,5 @@
 def reverse_number(n):
+    """Переворот числа n"""
     rev = 0
     while n > 0:
         digit = n % 10
@@ -7,6 +8,7 @@ def reverse_number(n):
     return rev
 
 def gcd(a, b):
+    """Нод двух неотрицательных чисел a и b"""
     while b != 0:
         temp = b
         b = a % b
@@ -14,6 +16,7 @@ def gcd(a, b):
     return a
 
 def is_prime(n):
+    """Определяет, является ли число n простым"""
     if n <= 1:
         return False
     else:
@@ -26,6 +29,7 @@ def is_prime(n):
     return True
 
 def fibonacci(n):
+    """Вычисление n-го числа Фибоначчи"""
     if n == 0:
         return 0
     
@@ -37,6 +41,8 @@ def fibonacci(n):
     return curr
 
 def max_increasing_len(arr):
+    """Находит максимальную длину непрерывного строго 
+        возрастающего подотрезка списка arr"""
     if len(arr) == 0:
         return 0
     
@@ -51,6 +57,8 @@ def max_increasing_len(arr):
     return best
 
 def sqrt_newton(n, eps=1e-6):
+    """Вычисляет приближённое значение квадратного
+        корня числа n с точностью eps"""
     if n == 0:
         return 0.0
 
@@ -60,6 +68,7 @@ def sqrt_newton(n, eps=1e-6):
     return x
 
 def second_max(arr):
+    """Выводит второй по величине элемент списка arr"""
     if len(arr) < 2:
         return None
 
@@ -73,6 +82,8 @@ def second_max(arr):
     return m2
 
 def count_primes_up_to(n):
+    """Считает, сколько простых чисел содержится 
+        в диапазоне от 2 до n"""
     cnt, num = 0, 2
     while num <= n:
         is_p, d = True, 2
@@ -86,3 +97,6 @@ def count_primes_up_to(n):
             cnt += 1
         num += 1
     return cnt
+
+if __name__ == "__main__":
+    print("+++++++")
