@@ -1,16 +1,29 @@
 import tkinter as tk
+import random
 
-wind = tk.Tk()
-wind.geometry("300x160")
+root = tk.Tk()
+root.title("Найди секретную кнопку")
+root.geometry("350x220")
 
-def set_color(color):
-    wind.configure(bg=color)
+secret = random.randint(0, 3)
 
-red = tk.Button(wind, text="Красный", command=lambda: set_color("red"))
-red.pack(pady=10)
-yellow = tk.Button(wind, text="Желтый", command=lambda: set_color("yellow"))
-yellow.pack(pady=15)
-green = tk.Button(wind, text="Зеленый", command=lambda: set_color("green"))
-green.pack(pady=20)
+buttons = []
 
-wind.mainloop()
+def check(i):
+    if i == secret:
+        buttons[i].config(text="Поздравляем! Ты нашёл секрет!", fg="green")
+    else:
+        buttons[i].config(text="Попробуй ещё!", fg="red")
+
+for i in range(4):
+    btn = tk.Button(
+        root,
+        text=f"Кнопка {i + 1}",
+        width=30,  
+        command=lambda i=i: check(i)
+    )
+    btn.pack(pady=8)
+    buttons.append(btn)
+
+root.mainloop()
+

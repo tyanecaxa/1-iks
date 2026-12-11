@@ -11,10 +11,10 @@ attempt.pack(side='top', anchor='w')
 
 label = tk.Label(wind, text="Число загадано")
 tx = ''
-label.pack(pady=15)
+label.pack()
 
 entry = tk.Entry(wind)
-entry.pack(pady=15)
+entry.pack(pady=10)
 
 def num():
     global tx
