@@ -48,7 +48,7 @@ def update_listbox():
         book_keys.append((title, author))
         listbox.insert(tk.END, f" {title} ({author})  —  [{count} шт.]")
 
-def add_book(event=None):
+def add_book():
     title = name_entry.get().strip()
     author = author_entry.get().strip()
 

@@ -37,18 +37,18 @@ len_genre = list(sort_genre.values())
 
 fig, ax = plt.subplots(figsize=(10, 5))
 
-ax.barh(genre[:10], len_genre[:10],
-        label='Количество фильмов',
-        color='lightcoral',
-        edgecolor='maroon')
-ax.invert_yaxis()
+gn = genre[:5]
+gn.append('Другие')
+lgn = len_genre[:5]
+lgn.append(sum(len_genre[5:]))
 
-ax.set_title('Топ-10 жанров по количеству фильмов')
-ax.set_xlabel('Количество фильмов')
-ax.set_ylabel('Жанр')
-ax.tick_params(axis='x', labelsize=8)
-ax.legend()
+ax.pie(lgn, labels=gn, autopct='%1.1f%%',
+       colors=['papayawhip', 'turquoise', 'mediumpurple',
+               'gray', 'hotpink', 'royalblue'])
+
+ax.set_title('Доли жанров')
 
 fig.tight_layout()
 plt.show()
+
 
